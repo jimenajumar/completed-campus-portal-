@@ -5,7 +5,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\SettingController;
-
+use App\Models\Event;
+use App\Models\Announcement;
+use App\Models\Club;
+use App\Models\ClubMembership;
+use App\Models\RoomReservation;
 Route::get('/', function () {
     return redirect('/login');
 });
@@ -28,10 +32,36 @@ Route::get('/login', function () {
 Route::middleware('auth')->group(function () {
 
     Route::get('/dashboard', function () {
-        abort_unless(Auth::user()->role === 'student', 403);
+    $user = Auth::user();
 
-        return view('dashboard');
-    });
+    abort_unless($user->role === 'student', 403);
+
+    $approvedClubIds = ClubMembership::where('student_id', $user->id)
+        ->where('status', 'approved')
+        ->pluck('club_id');
+
+    $totalEvents = Event::where('status', 'approved')->count();
+
+    $upcomingEvents = Event::where('status', 'approved')
+        ->where('starts_at', '>=', now())
+        ->count();
+
+    $totalAnnouncements = Announcement::where('is_published', true)
+        ->where(function ($query) use ($approvedClubIds) {
+            $query->whereNull('club_id')
+                ->orWhereIn('club_id', $approvedClubIds);
+        })
+        ->count();
+
+    $myClubs = $approvedClubIds->count();
+
+    return view('dashboard', compact(
+        'totalEvents',
+        'upcomingEvents',
+        'totalAnnouncements',
+        'myClubs'
+    ));
+});
 
     Route::get('/schedule', function () {
         return view('schedule');
@@ -70,10 +100,38 @@ Route::middleware('auth')->group(function () {
 Route::middleware('auth')->group(function () {
 
     Route::get('/club-advisor/dashboard', function () {
-        abort_unless(Auth::user()->role === 'club_advisor', 403);
+    $user = Auth::user();
 
-        return view('clubAdvisor.advisorboard');
-    });
+    abort_unless($user->role === 'club_advisor', 403);
+
+    $assignedClubIds = Club::where('advisor_id', $user->id)
+        ->pluck('id');
+
+    $assignedClubs = $assignedClubIds->count();
+
+    $totalMembers = ClubMembership::whereIn('club_id', $assignedClubIds)
+        ->where('status', 'approved')
+        ->count();
+
+    $totalAnnouncements = Announcement::whereIn('club_id', $assignedClubIds)
+        ->count();
+
+    $pendingMemberships = ClubMembership::whereIn('club_id', $assignedClubIds)
+        ->where('status', 'pending')
+        ->count();
+
+    $pendingReservations = RoomReservation::where('requested_by', $user->id)
+        ->where('status', 'pending')
+        ->count();
+
+    return view('clubAdvisor.advisorboard', compact(
+        'assignedClubs',
+        'totalMembers',
+        'totalAnnouncements',
+        'pendingMemberships',
+        'pendingReservations'
+    ));
+});
     Route::get('/club-advisor/memberships', function () {
     abort_unless(Auth::user()->role === 'club_advisor', 403);
     return view('clubAdvisor.memberships');
@@ -86,6 +144,10 @@ Route::middleware('auth')->group(function () {
     abort_unless(Auth::user()->role === 'club_advisor', 403);
     return view('clubAdvisor.clubannouncement');
 });
+Route::get('/club-advisor/profile', function () {
+    return view('clubAdvisor.clubprofile');
+})->name('club-advisor.profile');
+
 Route::get('/club-advisor/clubs/{club}/members', function ($club) {
     abort_unless(Auth::user()->role === 'club_advisor', 403);
 

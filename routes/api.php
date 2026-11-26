@@ -62,7 +62,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::middleware('club.manager')->group(function () {
         Route::post('/clubs', [ClubController::class, 'store']);
         Route::put('/clubs/{club}', [ClubController::class, 'update']);
-        
+
     });
 
     // Admin-only club approval
@@ -144,7 +144,7 @@ Route::patch('/clubs/{id}/restore', [ClubController::class, 'restore']);
     Route::get('/activity-logs/{activityLog}', [ActivityLogController::class, 'show']);
     });
     //  api
-    Route::get('/holidays', [HolidayController::class, 'index']);
+
     Route::get('/daily-quote', [QuoteController::class, 'index']);
     Route::get('/weather', [WeatherController::class, 'index']);
 
@@ -182,3 +182,4 @@ Route::middleware('admin')->group(function () {
 });
 
 });
+Route::get('/holidays', [HolidayController::class, 'index']);

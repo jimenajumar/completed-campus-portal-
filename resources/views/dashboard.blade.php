@@ -46,6 +46,50 @@
     </div>
 </section>
 
+<!-- STUDENT DASHBOARD OVERVIEW CARDS -->
+<section class="mt-8">
+    <div class="mb-5">
+        <h2 class="text-xl font-bold text-blue-950">
+            My Campus Overview
+        </h2>
+        <p class="text-sm text-gray-500 mt-1">
+            Stay updated with your campus activities.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-blue-700">
+            <p class="text-gray-500 text-sm">Total Events</p>
+            <h2 class="text-3xl font-bold text-blue-950 mt-2">
+                {{ $totalEvents }}
+            </h2>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-green-600">
+            <p class="text-gray-500 text-sm">Announcements</p>
+            <h2 class="text-3xl font-bold text-blue-950 mt-2">
+                {{ $totalAnnouncements }}
+            </h2>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-purple-600">
+            <p class="text-gray-500 text-sm">My Clubs</p>
+            <h2 class="text-3xl font-bold text-blue-950 mt-2">
+                {{ $myClubs }}
+            </h2>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-amber-500">
+            <p class="text-gray-500 text-sm">Upcoming Events</p>
+            <h2 class="text-3xl font-bold text-blue-950 mt-2">
+                {{ $upcomingEvents }}
+            </h2>
+        </div>
+
+    </div>
+</section>
+
 
 
 <!-- CAMPUS HIGHLIGHTS SLIDER -->

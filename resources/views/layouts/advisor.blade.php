@@ -71,11 +71,7 @@
                 Announcements
             </a>
 
-            <a href="{{ url('/profile') }}"
-               class="block px-4 py-3 rounded-lg font-semibold transition
-               {{ request()->is('profile*') ? 'bg-[#D6B45B] text-[#102B59]' : 'text-white hover:bg-[#173F91]' }}">
-                Profile
-            </a>
+             
 
         </nav>
 
