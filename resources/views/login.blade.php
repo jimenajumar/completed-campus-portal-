@@ -116,6 +116,11 @@
                     <p class="text-gray-500 mt-3">
                         Sign in to access your campus account.
                     </p>
+                    @if (session('success'))
+                        <p class="mt-4 rounded-lg bg-green-50 p-3 text-sm text-green-700" role="status">
+                            {{ session('success') }}
+                        </p>
+                    @endif
 
                 </div>
 
@@ -224,6 +229,12 @@
 
                 </div>
 
+                <p class="mt-6 text-center text-sm text-gray-500">
+                    New to the portal?
+                    <a href="{{ route('register') }}" class="font-semibold text-[#173F91] hover:underline">
+                        Create a student or teacher account
+                    </a>
+                </p>
 
                 <!-- FOOTER -->
                 <div class="text-center mt-8">

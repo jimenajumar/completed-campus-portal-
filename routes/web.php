@@ -5,6 +5,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\RegistrationController;
 use App\Models\Event;
 use App\Models\Announcement;
 use App\Models\Club;
@@ -26,7 +27,13 @@ Route::get('/login', function () {
     }
 
     return view('login');
-});
+})->name('login');
+
+Route::get('/register', [RegistrationController::class, 'create'])
+    ->name('register');
+Route::post('/register', [RegistrationController::class, 'store'])
+    ->middleware('throttle:6,1')
+    ->name('register.store');
 
 // STUDENT AND SHARED PORTAL PAGES
 Route::middleware('auth')->group(function () {
